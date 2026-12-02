@@ -23,8 +23,10 @@ function square(num) {
             child.style.height = `${childSquare}px`;
             child.style.backgroundColor = 'green';
             child.style.boxSizing = 'border-box';
-            child.style.border = '3px solid red'
-            console.log(i)
+            child.style.border = '3px solid yellow'
+            child.addEventListener('mouseenter', () => {
+                child.style.backgroundColor = 'red';
+            })
             container.appendChild(child)
         }
     }
