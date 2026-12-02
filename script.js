@@ -1,0 +1,34 @@
+const container = document.getElementById('container');
+container.style.backgroundColor = 'blue';
+const containerSquare = 700;
+container.style.width = `${containerSquare}px`;
+container.style.height = `${containerSquare}px`;
+container.style.margin = '0 auto';
+container.style.display = 'flex';
+container.style.flexWrap = 'wrap';
+
+// create a function that takes a number, squares it and outputs that many divs in a parent div
+// apply display flex to child divs, and flex wrap them
+function square(num) {
+    if (Number.isInteger(num) && num > 0) {
+        // the square of num (num * num)
+        num *=num;
+        // iterates num^2 times, appending child div to parent div each time
+        for (let i = 0; i < num; i++) {
+            const child = document.createElement('div');
+            // formula that automatically calculates width and height of child div
+            // square root num to reverse the square of num, which returns normal num
+            const childSquare = 1/Math.sqrt(num) * containerSquare;
+            child.style.width = `${childSquare}px`;
+            child.style.height = `${childSquare}px`;
+            child.style.backgroundColor = 'green';
+            child.style.boxSizing = 'border-box';
+            child.style.border = '3px solid red'
+            console.log(i)
+            container.appendChild(child)
+        }
+    }
+}
+
+square(16)
+
